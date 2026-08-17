@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Patrol Robot Control",
+  "description": "A futuristic dashboard for controlling and monitoring autonomous patrol robots, featuring a secure login keypad and a comprehensive real-time monitoring interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

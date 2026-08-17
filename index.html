@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能巡逻机器人控制</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              // Login colors
+              "primary": "#135bec", // Also matches dashboard primary in hue roughly
+              "primary-hover": "#2563EB",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "surface-dark": "#192233",
+              "border-dark": "#324467",
+              "text-secondary": "#92a4c9",
+              
+              // Dashboard specific colors
+              "dash-primary": "#3B82F6", 
+              "dash-primary-hover": "#2563EB",
+              "dash-danger": "#EF4444",
+              "dash-danger-hover": "#DC2626",
+              "panel-light": "#FFFFFF",
+              "panel-dark": "#1E293B",
+              "text-light": "#1F2937",
+              "text-dark": "#F8FAFC",
+              "muted-light": "#6B7280",
+              "muted-dark": "#94A3B8",
+              "border-light": "#E5E7EB",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      /* Custom scrollbar hide for cleaner UI */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      /* Dashboard & Modal Custom scrollbar */
+      .custom-scrollbar::-webkit-scrollbar,
+      .dash-scroll::-webkit-scrollbar {
+          width: 6px;
+          height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track,
+      .dash-scroll::-webkit-scrollbar-track {
+          background: rgba(15, 23, 42, 0.6); 
+          border-radius: 9999px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb,
+      .dash-scroll::-webkit-scrollbar-thumb {
+          background: #334155; 
+          border-radius: 9999px;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+      .dash-scroll::-webkit-scrollbar-thumb:hover {
+          background: #3b82f6; 
+      }
+      .custom-scrollbar,
+      .dash-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #334155 rgba(15, 23, 42, 0.6);
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(200%); }
+      }
+      @keyframes electricPulse {
+        0%, 100% { opacity: 0.8; transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.8)); }
+        50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 12px rgba(52, 211, 153, 1)); }
+      }
+      @keyframes chargeFlow {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+      .animate-charge-flow {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 60%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(52, 211, 153, 0.9), transparent);
+        animation: chargeFlow 1.2s infinite linear;
+      }
+      .grid-bg {
+           background-image: 
+              linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+          background-size: 20px 20px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-200 overflow-hidden h-screen w-screen">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
